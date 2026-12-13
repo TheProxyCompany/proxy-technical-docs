@@ -85,6 +85,7 @@ nav:
     - Overview: proxy-ing/index.md
     - Set up your address: proxy-ing/getting-started.md
     - Device approval: proxy-ing/device-approval.md
+    - The Pod: proxy-ing/pod.md
   - Developer reference:
     - Connect your app: proxy-ing/connect.md
     - Client API: proxy-ing/client-api.md

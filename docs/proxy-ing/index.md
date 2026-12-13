@@ -66,6 +66,7 @@ running an older version.
 | `https://username.proxy.ing/v1/*` | An OpenAI-compatible route on the user's tunnel origin |
 | `https://username.proxy.ing/client/*` | Grand Central's client API |
 | `https://username.proxy.ing/inference/*` | Grand Central's inference API |
+| `https://username.proxy.ing/inference/pod/*` | Generation requests can rotate through the person's API accounts; embeddings use the ordinary Orchard backend |
 | `https://username.proxy.ing/mcp/proxy` | Proxy MCP server |
 | `https://username.proxy.ing/mcp/party` | Party MCP server |
 | `https://username.proxy.ing/.well-known/oauth-authorization-server` | Connection metadata for a compatible host |
@@ -81,6 +82,7 @@ Reserved names and unknown usernames redirect to `https://proxy.ing`.
 | Understand public and private route prefixes | [Routes](routes.md) |
 | Understand passkeys, approval links, and recovery | [Device approval](device-approval.md) |
 | Build against the Grand Central client API | [Client API](client-api.md) |
+| Use backup API accounts for generation requests | [The Pod](pod.md) |
 | Let your users connect their Proxy to your app | [Connect Your App](connect.md) |
 
 ## Ownership Model
