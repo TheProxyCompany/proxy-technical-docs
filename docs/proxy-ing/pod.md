@@ -31,8 +31,9 @@ and the address works down the list:
    is unreachable or failing, the next account takes the request.
 3. When the model's own provider has no account left, an aggregator
    account that also serves the model, such as OpenRouter, takes it.
-4. A request the provider says is wrong, a `400`, is returned as is. It
-   would fail the same way everywhere, so it is not retried.
+4. If the provider adapter returns `400`, the pod does not try another
+   account. The Gemini adapter may retry a request on the same account
+   when the provider rejects a thinking setting or a thought signature.
 
 Each request starts at the first eligible account again; a refusal does not
 move an account down the list or start a cooldown. The order applies within
@@ -89,12 +90,15 @@ The answer comes from whichever of the person's accounts served it. Your
 app does not hold a provider key, does not pick a provider, and does not
 find out when the person swaps one account for another.
 
-When nothing in the pod serves the model, the address answers `402` and
-says so:
+When no account in the pod serves the model, the address returns `402`.
+On the OpenAI-compatible routes, the reason is in `detail`:
 
 ```json
 { "detail": "No account in your pod serves 'claude-sonnet-4'. Add one in Proxy under Providers." }
 ```
+
+Gemini returns the same reason in `error.message`, with `error.code` set
+to `402` and `error.status` set to `RESOURCE_EXHAUSTED`.
 
 When every account refuses, the error lists each account's reason. Before
 streaming headers are sent, the HTTP status is the last refusal's status.
