@@ -2,14 +2,14 @@
 
 {% block extrahead %}
   {{ super() }}
-  {% set page_title = (page.title ~ " | " ~ config.site_name) if (page and page.title and not page.is_homepage) else config.site_name %}
-  {% set page_desc = (page.meta.description if (page and page.meta and page.meta.description) else config.site_description) %}
-  {% set page_url = page.canonical_url if (page and page.canonical_url) else config.site_url %}
+  {% if page and page.canonical_url %}
+  {% set page_title = (page.title ~ " | " ~ config.site_name) if (page.title and not page.is_homepage) else config.site_name %}
+  {% set page_desc = (page.meta.description if (page.meta and page.meta.description) else config.site_description) %}
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta property="og:title" content="{{ page_title | e }}">
   <meta property="og:description" content="{{ page_desc | e }}">
-  <meta property="og:type" content="{{ 'website' if (page and page.is_homepage) else 'article' }}">
-  <meta property="og:url" content="{{ page_url | e }}">
+  <meta property="og:type" content="{{ 'website' if (page.is_homepage) else 'article' }}">
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
   <meta property="og:site_name" content="{{ config.site_name | e }}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@TheProxyCompany">
@@ -18,11 +18,11 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "{{ 'WebSite' if (page and page.is_homepage) else 'TechArticle' }}",
+    "@type": "{{ 'WebSite' if (page.is_homepage) else 'TechArticle' }}",
     "name": {{ page_title | tojson }},
     "headline": {{ page_title | tojson }},
     "description": {{ page_desc | tojson }},
-    "url": {{ page_url | tojson }},
+    "url": {{ page.canonical_url | tojson }},
     "publisher": {
       "@type": "Organization",
       "name": "The Proxy Company",
@@ -30,6 +30,9 @@
     }
   }
   </script>
+  {% else %}
+  <meta name="robots" content="noindex">
+  {% endif %}
   <link rel="preload" href="{{ 'assets/fonts/LibreCaslonDisplay-Regular.ttf' | url }}" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="{{ 'assets/fonts/BerkeleyMono-Regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
 {% endblock %}
