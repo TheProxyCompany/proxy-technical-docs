@@ -71,7 +71,7 @@ docs/proxy/cli.md
 
 `proxy` is the command-line client for a running Proxy instance. Every command
 is an HTTP call against the Grand Central server that Proxy hosts on
-`localhost:${PROXY_PORT:-51711}` — management commands use the `/cli` routes,
+`localhost:${PROXY_PORT:-51711}`: management commands use the `/cli` routes,
 headless party runs use the same `/client` API the Proxy app uses.
 
 **Proxy must be running.** The CLI holds no state and runs no inference itself.
@@ -109,7 +109,7 @@ headless run streams are not bounded by this).
 | Code | Meaning |
 |------|---------|
 | 0 | Success (also `--help` and `--version`) |
-| 1 | Usage error, cannot connect, transport failure — and every headless-run failure |
+| 1 | Usage error, cannot connect, transport failure, and every headless-run failure |
 | 2 | Server-reported error (`ok: false` envelope or HTTP error status) from any non-headless command |
 | 124 | Headless run hit `--timeout` before the party reached quiescence |
 
@@ -322,8 +322,8 @@ as environment variables:
 
 Alongside the workspace, every party participant gets a `run_python` tool
 backed by one persistent, sandboxed Python interpreter per session:
-variables and functions defined in one call persist across calls — and
-across participants — until the session ends, and other sessions never see
+variables and functions defined in one call persist across calls, and
+across participants, until the session ends, and other sessions never see
 them. Results carry captured stdout plus the final expression's value;
 exceptions come back as the Python traceback without ending the turn, so
 agents can fix the code and call again. Each call has a 60-second execution
@@ -333,7 +333,7 @@ extensions.
 
 Known issue: on a directly-addressed turn the participant carries a pinned
 share obligation, and tool choice is forced to `share_to_party` until it is
-resolved — so `run_python` (or any other tool) cannot run before the reply
+resolved, so `run_python` (or any other tool) cannot run before the reply
 is shared on those turns. A fix is pending a design decision.
 
 ## Command Reference
@@ -720,7 +720,7 @@ on that device.
 | Web chat | Chat through the web client configured for your Proxy address |
 | Connected apps | Use the parts of your Proxy you have approved for that app |
 
-[Request early access](https://theproxycompany.com/) for current app availability.
+[Download Proxy for Mac](https://theproxycompany.com/download/) (macOS 15+ on Apple Silicon) to set up your desktop host.
 These surfaces have different capabilities; the desktop remains the setup
 surface for local models, external agent runtimes, and tool credentials.
 
@@ -770,8 +770,9 @@ something you can review: a researched option, a draft, or a proposed next step.
 
 ## 1. Open Proxy
 
-[Request early access](https://theproxycompany.com/) if you do not have access
-yet. Open Proxy on your host computer and complete the first-run setup. The
+[Download Proxy for Mac](https://theproxycompany.com/download/) (macOS 15+ on
+Apple Silicon) if you have not installed it yet. Open Proxy on your host
+computer and complete the first-run setup. The
 current native host app runs on macOS. Once it is connected, Proxy Mobile and
 web access let you continue on other devices; see [devices](devices.md).
 
@@ -807,6 +808,23 @@ goal, so the next conversation can build on this one.
 Review what was saved and correct anything that is wrong. A conversation and
 a saved Life Map entry are different things: check that the context you want
 to keep is actually in the map.
+
+### Importing existing history
+
+To bring past conversations from ChatGPT, Claude, or local coding runtimes onto
+your Mac, open **Roster -> Import History**:
+
+- **ChatGPT export:** request your data export `.zip` or `conversations.json`
+  (`Settings -> Data Controls -> Export Data`) and drop it into Proxy.
+- **Claude export:** request your account export `.zip` or `conversations.json`
+  (`Settings -> Account -> Export Data`) and drop it into Proxy.
+- **Local transcripts and notes:** Proxy auto-detects local `Claude Code`
+  (`~/.claude/projects`), `Codex` (`~/.codex/sessions`), and `Hermes`
+  (`~/.hermes`) sessions, and imports `.md`, `.txt`, or `.jsonl` summary
+  folders.
+
+Parsing and SQLite full-text indexing run locally on your disk without
+uploading your archive.
 
 ## 4. Review the Move
 

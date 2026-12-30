@@ -5,8 +5,9 @@ something you can review: a researched option, a draft, or a proposed next step.
 
 ## 1. Open Proxy
 
-[Request early access](https://theproxycompany.com/) if you do not have access
-yet. Open Proxy on your host computer and complete the first-run setup. The
+[Download Proxy for Mac](https://theproxycompany.com/download/) (macOS 15+ on
+Apple Silicon) if you have not installed it yet. Open Proxy on your host
+computer and complete the first-run setup. The
 current native host app runs on macOS. Once it is connected, Proxy Mobile and
 web access let you continue on other devices; see [devices](devices.md).
 
@@ -42,6 +43,23 @@ goal, so the next conversation can build on this one.
 Review what was saved and correct anything that is wrong. A conversation and
 a saved Life Map entry are different things: check that the context you want
 to keep is actually in the map.
+
+### Importing existing history
+
+To bring past conversations from ChatGPT, Claude, or local coding runtimes onto
+your Mac, open **Roster -> Import History**:
+
+- **ChatGPT export:** request your data export `.zip` or `conversations.json`
+  (`Settings -> Data Controls -> Export Data`) and drop it into Proxy.
+- **Claude export:** request your account export `.zip` or `conversations.json`
+  (`Settings -> Account -> Export Data`) and drop it into Proxy.
+- **Local transcripts and notes:** Proxy auto-detects local `Claude Code`
+  (`~/.claude/projects`), `Codex` (`~/.codex/sessions`), and `Hermes`
+  (`~/.hermes`) sessions, and imports `.md`, `.txt`, or `.jsonl` summary
+  folders.
+
+Parsing and SQLite full-text indexing run locally on your disk without
+uploading your archive.
 
 ## 4. Review the Move
 
