@@ -81,6 +81,7 @@ nav:
     - Integrations: proxy/integrations.md
     - Harnesses: proxy/harnesses.md
     - Models and credits: proxy/credits.md
+    - Phone calling: proxy/phone-calling.md
   - Your Proxy address:
     - Overview: proxy-ing/index.md
     - Set up your address: proxy-ing/getting-started.md
