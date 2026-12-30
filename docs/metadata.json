@@ -5,13 +5,13 @@
     {
       "name": "Proxy",
       "slug": "proxy",
-      "description": "Your personal AI representative: shared life context, models and agents, and prepared work you review as Moves",
+      "description": "A harness for the human: shared life context, models and agents, and prepared work you review as Moves",
       "url": "/proxy/"
     },
     {
       "name": "Orchard",
       "slug": "orchard",
-      "description": "Production local inference for Apple Silicon, with batching, streaming, Python, and Rust",
+      "description": "Open-source local inference engine with batching, streaming, Python, and Rust",
       "url": "/orchard/"
     },
     {

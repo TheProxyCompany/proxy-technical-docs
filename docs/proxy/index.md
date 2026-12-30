@@ -1,7 +1,6 @@
 # What is Proxy?
 
-A proxy is someone who acts on your behalf. **Your Proxy is your personal AI
-representative:** it uses your context, models, agents, and connected tools to
+A proxy is someone who acts on your behalf. **Proxy is a harness for the human:** it uses your context, models, agents, and connected tools to
 prepare useful work, then brings decisions back to you.
 
 For example, a goal like “play my first DJ set” can become venue research, a

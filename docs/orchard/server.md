@@ -23,7 +23,7 @@ curl http://127.0.0.1:8000/v1/chat/completions \
   -d '{
     "model": "google/gemma-4-E2B-it",
     "messages": [
-      {"role": "user", "content": "Write one sentence about local AI."}
+      {"role": "user", "content": "Write one sentence about local inference."}
     ],
     "temperature": 0.0,
     "max_completion_tokens": 64

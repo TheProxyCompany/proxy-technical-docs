@@ -34,4 +34,10 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
 Sitemap: https://docs.theproxycompany.com/sitemap.xml
