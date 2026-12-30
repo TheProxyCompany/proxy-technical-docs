@@ -9,9 +9,9 @@
       "url": "/proxy/"
     },
     {
-      "name": "Orchard",
+      "name": "Orchard by The Proxy Company",
       "slug": "orchard",
-      "description": "Open-source local inference engine with batching, streaming, Python, and Rust",
+      "description": "Local C++ and Metal inference engine with open-source Python, Rust, and Swift SDKs",
       "url": "/orchard/"
     },
     {

@@ -76,7 +76,7 @@ for md in sorted(docs_dir.rglob("*.md")):
 lines = [
     "# Proxy Documentation",
     "",
-    "> Official technical documentation for Proxy (a harness for the human by The Proxy Company), Orchard (open-source local inference engine), Life Map, Moves, Parties, and .proxy.ing addresses.",
+    "> Official technical documentation for Proxy (a harness for the human by The Proxy Company), Orchard by The Proxy Company (local C++ and Metal inference engine with open-source Python, Rust, and Swift SDKs), Life Map, Moves, Parties, and .proxy.ing addresses.",
     "",
     "## Full Documentation Bundle",
     "",
