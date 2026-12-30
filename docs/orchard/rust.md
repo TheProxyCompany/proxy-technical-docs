@@ -41,7 +41,7 @@ async fn main() -> orchard::Result<()> {
     let client = Client::connect(Arc::clone(&registry)).await?;
 
     let model = "google/gemma-4-E2B-it";
-    let messages = vec![message("user", "Write one sentence about local AI.")];
+    let messages = vec![message("user", "Write one sentence about local inference.")];
     let params = SamplingParams {
         max_tokens: 64,
         temperature: 0.0,

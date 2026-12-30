@@ -2,7 +2,7 @@
 
 `proxy` is the command-line client for a running Proxy instance. Every command
 is an HTTP call against the Grand Central server that Proxy hosts on
-`localhost:${PROXY_PORT:-51711}` — management commands use the `/cli` routes,
+`localhost:${PROXY_PORT:-51711}`: management commands use the `/cli` routes,
 headless party runs use the same `/client` API the Proxy app uses.
 
 **Proxy must be running.** The CLI holds no state and runs no inference itself.
@@ -40,7 +40,7 @@ headless run streams are not bounded by this).
 | Code | Meaning |
 |------|---------|
 | 0 | Success (also `--help` and `--version`) |
-| 1 | Usage error, cannot connect, transport failure — and every headless-run failure |
+| 1 | Usage error, cannot connect, transport failure, and every headless-run failure |
 | 2 | Server-reported error (`ok: false` envelope or HTTP error status) from any non-headless command |
 | 124 | Headless run hit `--timeout` before the party reached quiescence |
 
@@ -253,8 +253,8 @@ as environment variables:
 
 Alongside the workspace, every party participant gets a `run_python` tool
 backed by one persistent, sandboxed Python interpreter per session:
-variables and functions defined in one call persist across calls — and
-across participants — until the session ends, and other sessions never see
+variables and functions defined in one call persist across calls, and
+across participants, until the session ends, and other sessions never see
 them. Results carry captured stdout plus the final expression's value;
 exceptions come back as the Python traceback without ending the turn, so
 agents can fix the code and call again. Each call has a 60-second execution
@@ -264,7 +264,7 @@ extensions.
 
 Known issue: on a directly-addressed turn the participant carries a pinned
 share obligation, and tool choice is forced to `share_to_party` until it is
-resolved — so `run_python` (or any other tool) cannot run before the reply
+resolved, so `run_python` (or any other tool) cannot run before the reply
 is shared on those turns. A fix is pending a design decision.
 
 ## Command Reference

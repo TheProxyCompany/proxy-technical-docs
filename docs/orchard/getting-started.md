@@ -23,7 +23,7 @@ with InferenceEngine(load_models=[MODEL]) as engine:
     client = engine.client()
     response = client.chat(
         MODEL,
-        [{"role": "user", "content": "Write one sentence about local AI."}],
+        [{"role": "user", "content": "Write one sentence about local inference."}],
         temperature=0.0,
         max_generated_tokens=64,
     )

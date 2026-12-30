@@ -18,7 +18,7 @@ on that device.
 | Web chat | Chat through the web client configured for your Proxy address |
 | Connected apps | Use the parts of your Proxy you have approved for that app |
 
-[Request early access](https://theproxycompany.com/) for current app availability.
+[Download Proxy for Mac](https://theproxycompany.com/download/) (macOS 15+ on Apple Silicon) to set up your desktop host.
 These surfaces have different capabilities; the desktop remains the setup
 surface for local models, external agent runtimes, and tool credentials.
 
