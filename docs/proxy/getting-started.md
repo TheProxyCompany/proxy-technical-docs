@@ -47,7 +47,7 @@ to keep is actually in the map.
 ### Importing existing history
 
 To bring past conversations from ChatGPT, Claude, or local coding runtimes onto
-your Mac, open **Roster -> Import History**:
+your Mac, open **Roster -> agent -> Import History**:
 
 - **ChatGPT export:** request your data export `.zip` or `conversations.json`
   (`Settings -> Data Controls -> Export Data`) and drop it into Proxy.
